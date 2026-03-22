@@ -154,10 +154,10 @@ class ChunkGatedDeltaRule(CustomOp):
     def __init__(self) -> None:
         super().__init__()
         if current_platform.is_cuda() and current_platform.is_device_capability(90):
-            logger.info_once(
-                "Using FlashInfer GDN prefill kernel on CUDA compute capability 90"
+            logger.warning_once(
+                "Disabling FlashInfer GDN prefill kernel on CUDA compute capability 90"
             )
-            self._forward_method = self.forward_cuda
+            self._forward_method = self.forward_native
         else:
             self._forward_method = self.forward_native
 
